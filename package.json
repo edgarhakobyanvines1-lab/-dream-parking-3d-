@@ -1,0 +1,22 @@
+{
+  "name": "dream-parking-3d",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dream Parking 3D \u2013 cartoon car parking game for iPhone",
+  "scripts": {
+    "build": "node scripts/prepare-web.js"
+  },
+  "dependencies": {
+    "@capacitor/core": "^9.1.0",
+    "@capacitor/ios": "^9.1.0",
+    "@capacitor/haptics": "^9.0.0",
+    "@capacitor/preferences": "^9.0.2",
+    "@fontsource/fredoka": "^5.3.1",
+    "three": "0.128.0",
+    "@capacitor-community/admob": "^9.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.1.0",
+    "@capacitor/assets": "^4.0.0"
+  }
+}

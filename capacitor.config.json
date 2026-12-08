@@ -1,0 +1,11 @@
+{
+  "appId": "com.yourname.dreamparking",
+  "appName": "Dream Parking 3D",
+  "webDir": "www",
+  "backgroundColor": "#5ec8ff",
+  "ios": {
+    "contentInset": "never",
+    "scrollEnabled": false,
+    "backgroundColor": "#5ec8ff"
+  }
+}
