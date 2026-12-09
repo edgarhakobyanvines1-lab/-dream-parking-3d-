@@ -1576,12 +1576,14 @@ function updateCamera(dt){
   const m=CAMS[G.camMode],yaw=G.camYaw+G.yawOff,d=m.d*(port?1.3:1),h=m.h*(port?1.2:1)*(curWorld==='mall'&&(G.camMode===0||G.camMode===3)?.8:1);
   tmpA.set(P.x-Math.sin(yaw)*d,h+(P.y||0),P.z-Math.cos(yaw)*d);tmpB.set(P.x+Math.sin(hh)*m.ah,m.ly+(P.y||0),P.z+Math.cos(hh)*m.ah);
   if(G.state==='result'){const a=G.clock*.4;tmpA.set(P.x+Math.cos(a)*9,5+(P.y||0),P.z+Math.sin(a)*9);tmpB.set(P.x,.6+(P.y||0),P.z);rate=2;}
- }else if(G.state==='garage'){const a=G.clock*.35;tmpA.set(P.x+Math.cos(a)*5.8,2.3,P.z+Math.sin(a)*5.8);tmpB.set(P.x,.75,P.z);rate=2.5;}
+ }else if(G.state==='garage'){const a=G.clock*.35,port=camera.aspect<.85,gd=port?clamp(2.9/(Math.tan(camera.fov*PI/360)*camera.aspect),6,11):6.6,gh=port?3.1:2.5;tmpA.set(P.x+Math.cos(a)*gd,gh,P.z+Math.sin(a)*gd);tmpB.set(P.x,.7,P.z);rate=2.5;}
  else{const a=G.clock*.06;tmpA.set(Math.cos(a)*36,19,Math.sin(a)*30);tmpB.set(0,0,0);rate=1.5;}
  if(!['menu','levels','imp','daily'].includes(G.state))clampCam(tmpA);
  camPos.lerp(tmpA,1-Math.exp(-rate*dt));camLook.lerp(tmpB,1-Math.exp(-rate*1.4*dt));
  camera.position.copy(camPos);if(G.shake>0){G.shake=Math.max(0,G.shake-dt*1.2);camera.position.x+=(Math.random()-.5)*G.shake;camera.position.y+=(Math.random()-.5)*G.shake;}
- camera.lookAt(camLook);}
+ camera.lookAt(camLook);
+ // Garage on a phone held upright: the car card covers the lower half, so shift the picture up to keep the car in the free top half
+ const gs=G.state==='garage'&&camera.aspect<.85?-.42:0;if(camera.projectionMatrix.elements[9]!==gs){camera.projectionMatrix.elements[9]=gs;camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();}}
 
 
 

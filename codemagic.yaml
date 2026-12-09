@@ -15,11 +15,12 @@ workflows:
         BUNDLE_ID: com.edgarhakobyan.dreamparking
         APP_NAME: "Dream Parking 3D"
         APP_VERSION: "1.0.0"
-        # Google AdMob. These are Google's TEST ids: test ads, no money. Replace them with your own ids
-        # from admob.google.com before the App Store release (keep test ids while testing in TestFlight).
-        ADMOB_APP_ID: "ca-app-pub-3940256099942544~1458002511"
-        ADMOB_INTERSTITIAL_ID: "ca-app-pub-3940256099942544/4411468910"
-        ADMOB_REWARDED_ID: "ca-app-pub-3940256099942544/1712485313"
+        # Google AdMob: the real ids for Dream Parking 3D (from admob.google.com).
+        # Google's test ids, for testing only: app ca-app-pub-3940256099942544~1458002511,
+        # interstitial ca-app-pub-3940256099942544/4411468910, rewarded ca-app-pub-3940256099942544/1712485313
+        ADMOB_APP_ID: "ca-app-pub-7242627537211224~1216464348"
+        ADMOB_INTERSTITIAL_ID: "ca-app-pub-7242627537211224/8877004508"
+        ADMOB_REWARDED_ID: "ca-app-pub-7242627537211224/6250841166"
       node: 24
       xcode: latest
     scripts:
