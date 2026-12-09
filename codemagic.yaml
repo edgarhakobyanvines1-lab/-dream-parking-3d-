@@ -1,5 +1,5 @@
 # Codemagic builds the iPhone app on a cloud Mac and uploads it to TestFlight.
-# Change the TWO lines marked "CHANGE ME" to your own bundle ID before the first build.
+# Bundle ID: com.edgarhakobyan.dreamparking
 workflows:
   ios-release:
     name: Dream Parking 3D (iOS)
@@ -10,9 +10,9 @@ workflows:
     environment:
       ios_signing:
         distribution_type: app_store
-        bundle_identifier: com.yourname.dreamparking   # CHANGE ME
+        bundle_identifier: com.edgarhakobyan.dreamparking
       vars:
-        BUNDLE_ID: com.yourname.dreamparking           # CHANGE ME (same as above)
+        BUNDLE_ID: com.edgarhakobyan.dreamparking
         APP_NAME: "Dream Parking 3D"
         APP_VERSION: "1.0.0"
         # Google AdMob. These are Google's TEST ids: test ads, no money. Replace them with your own ids
